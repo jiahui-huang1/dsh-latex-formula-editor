@@ -59,7 +59,9 @@ A separate row below the tiles, divided by a rule, with eight equal 62px icon bu
 
 With a selection the text is wrapped; without one an empty shell is inserted and the caret placed inside.
 
-Drag-and-drop accepts only `.tex` / `.txt` (or `text/plain`); other types show a notice and leave the source untouched. The encoding is detected automatically: UTF-8 (with or without BOM), UTF-16 (BOM) and GBK/GB18030 all import correctly, so Chinese comments no longer turn into mojibake.
+Drag-and-drop accepts only `.tex` / `.txt` (or `text/plain`); other types show a notice and leave the source untouched. The encoding is detected automatically: UTF-8 (with or without BOM), UTF-16 (BOM) and GBK/GB18030 all import correctly, so Chinese comments no longer turn into mojibake. A whole paper is reduced to its body: the `\documentclass` / `\usepackage` preamble, the `\begin{document}…\end{document}` wrapper and layout-only commands such as `\section`, `\label`, `\cite` or `\includegraphics` are stripped, so the preview no longer fails with `Unknown environment 'document'`.
+
+Documents over 60,000 characters switch to plain-text mode: per-keystroke highlighting and automatic typesetting pause (they would freeze the panel), and the preview offers a **Render all (may be slow)** button instead. Export and copy always use the full source.
 
 ### Favourites
 

@@ -56,7 +56,9 @@ MathJax，PDF 解析用随包分发的 PDF.js，没有账号、没有额度、�
 
 有选中文字就包裹选中内容，没有则插入空壳并把光标放进去。
 
-拖放导入只接受 `.tex` / `.txt`（或 `text/plain`），其他类型会提示并不改动正文。文件编码自动识别：UTF-8（含 BOM）、UTF-16（BOM）与 GBK/GB18030 都能正确读入，中文注释不会变成乱码。
+拖放导入只接受 `.tex` / `.txt`（或 `text/plain`），其他类型会提示并不改动正文。文件编码自动识别：UTF-8（含 BOM）、UTF-16（BOM）与 GBK/GB18030 都能正确读入，中文注释不会变成乱码。导入整篇论文时只取正文：`\documentclass`、`\usepackage`、`\begin{document}…\end{document}` 外壳与 `\section`、`\label`、`\cite`、`\includegraphics` 等排版命令会自动剥离，不会再报 `Unknown environment 'document'`。
+
+超过 60,000 字符的长文档会自动切到「纯文本」模式：逐键高亮与自动排版暂停（否则会卡住界面），预览区显示「渲染整篇（可能较慢）」按钮，点一下才排版；导出与复制始终基于全部源码。
 
 ### 收藏夹
 
