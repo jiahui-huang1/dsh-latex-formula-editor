@@ -61,7 +61,11 @@ With a selection the text is wrapped; without one an empty shell is inserted and
 
 Drag-and-drop accepts only `.tex` / `.txt` (or `text/plain`); other types show a notice and leave the source untouched. The encoding is detected automatically: UTF-8 (with or without BOM), UTF-16 (BOM) and GBK/GB18030 all import correctly, so Chinese comments no longer turn into mojibake. A whole paper is reduced to its body: the `\documentclass` / `\usepackage` preamble, the `\begin{document}…\end{document}` wrapper and layout-only commands such as `\section`, `\label`, `\cite` or `\includegraphics` are stripped, so the preview no longer fails with `Unknown environment 'document'`.
 
-Documents over 60,000 characters switch to plain-text mode: per-keystroke highlighting and automatic typesetting pause (they would freeze the panel), and the preview offers a **Render all (may be slow)** button instead. Export and copy always use the full source.
+Documents over 60,000 characters switch to plain-text mode: per-keystroke highlighting and automatic typesetting pause (they would freeze the panel), and the preview offers a **Render all (may be slow)** button instead. Export and copy always use the full source. If one automatic typeset takes longer than 800 ms — normal above roughly 50,000 characters — later edits enter the same paused mode with an "Auto preview paused" chip in the toolbar; render manually when you need to. Dropping below 12,000 characters restores per-keystroke preview.
+
+`Ctrl/Cmd+V` with a screenshot in the editor recognises it and inserts the LaTeX at the caret (progress shows in the toolbar; on failure retry or use the Image OCR tab). Plain-text and rich-text pastes are untouched.
+
+When the local storage quota is full — long formulas plus history snapshots can fill it — saving first trims the "Recent formulas" history and retries; if it still does not fit, the panel says so instead of silently dropping the edit. Export important formulas as a backup.
 
 ### Favourites
 
